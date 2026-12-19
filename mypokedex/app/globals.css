@@ -65,3 +65,9 @@ input[type="text"] {
   height: 120px;
   object-fit: contain;
 }
+
+.pokemon-details {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
