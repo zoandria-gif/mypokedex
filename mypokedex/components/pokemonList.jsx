@@ -1,25 +1,15 @@
-import { useEffect, useState } from "react";
-import { getPokemonApi } from "../PokeApi/Pokeapi";
-import { getPokemonDetails } from "../PokeApi/Pokeapi";
-import PokemonCard from "./pokemonCard";
+'use client';
+import {  useState } from "react";
+import PokemonCard from "./PokemonCard";
 
- function PokemonList() {
-    const [ pokemons, setPokemon ] = useState ([]);
+
+export default function PokemonList({pokemons}) {
     const [ search, setSearch ] = useState ("");
     const filteredPokemons = pokemons.filter((pokemon) =>
         pokemon.name.toLowerCase().includes(search.toLowerCase())
     );
 
- useEffect  (()=> {
-    async function loadPokemons() {
-        
-        const list = await getPokemonApi();
-        const promises = list.map(pokemon=> getPokemonDetails(pokemon.url));
-       const details = await Promise.all(promises);
-         setPokemon(details);
-    }
-    loadPokemons(); 
- },[]);
+ 
 return (
     <div>
         <input type="text" 
@@ -40,4 +30,3 @@ return (
     </div>
     );
 }
-export default PokemonList;
