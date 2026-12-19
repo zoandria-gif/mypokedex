@@ -71,3 +71,9 @@ input[type="text"] {
   margin: 0 auto;
   padding: 20px;
 }
+.pokemon-details Link {
+  display: inline-block;
+  margin: 0px;
+  color: #0070f3;
+  text-decoration: none;
+}
