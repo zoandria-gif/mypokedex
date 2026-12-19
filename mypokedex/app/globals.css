@@ -31,7 +31,16 @@ h1 {
   font-size: 3rem;
   font-weight: 700;
 }
-
+input[type="text"] {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 24px;
+  padding: 8px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
 .pokemon-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));

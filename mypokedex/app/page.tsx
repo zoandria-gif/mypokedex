@@ -1,6 +1,6 @@
 import { getPokemon } from '../lib/pokeapi';
 import { getPokemonDetails } from '../lib/pokdetails';
-import PokemonCard from '../components/pokemonCard';
+import PokemonList from '../components/PokemonList';
 
 export default async function Home() {
   const pokemonList = await getPokemon();
@@ -10,19 +10,10 @@ export default async function Home() {
       return details;
     })
   );
-  return (
+ return (
     <>
       <h1>Welcome to the Pokedex!</h1>
-      <div className="pokemon-list">
-        {pokemonDetails.map((pokemon) => (
-          <PokemonCard
-            key={pokemon.id}
-            id={pokemon.id}
-            name={pokemon.name}
-            image={pokemon.image}
-          />
-        ))}
-      </div>
+      <PokemonList pokemons={pokemonDetails} />
     </>
   );
 }
