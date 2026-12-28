@@ -1,5 +1,7 @@
-
+import { cacheLife } from 'next/cache';
 export async function getPokemonDetails(url) {
+  "use cache";
+  cacheLife("days");
     try{
   const response = await fetch(url);
   if(!response.ok){

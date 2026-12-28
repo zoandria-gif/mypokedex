@@ -6,8 +6,9 @@ import PokemonCard from "./PokemonCard";
 export default function PokemonList({pokemons}) {
     const [ search, setSearch ] = useState ("");
     const filteredPokemons = pokemons.filter((pokemon) =>
-        pokemon.name.toLowerCase().includes(search.toLowerCase())
+        pokemon.name?.toLowerCase().includes(search.toLowerCase())
     );
+    /* ?: si name est null ou undefined, on ne fait pas l'appel à toLowerCase() et on ne déclenche pas d'erreur. */
 
  
 return (

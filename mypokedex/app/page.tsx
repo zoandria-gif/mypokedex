@@ -1,6 +1,8 @@
 import { getPokemon } from '../lib/pokeapi';
 import { getPokemonDetails } from '../lib/pokdetails';
 import PokemonList from '../components/PokemonList';
+import { Suspense } from 'react';
+import PokemonData from './pokemonData';
 
 export default async function Home() {
   const pokemonList = await getPokemon();
@@ -13,7 +15,9 @@ export default async function Home() {
  return (
     <>
       <h1>Welcome to the Pokedex!</h1>
-      <PokemonList pokemons={pokemonDetails} />
+      <Suspense fallback={<p>Loading Pokemon...</p>}>
+        <PokemonData />
+      </Suspense>
     </>
   );
 }
